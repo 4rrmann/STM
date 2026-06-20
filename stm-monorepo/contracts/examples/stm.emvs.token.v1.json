@@ -1,0 +1,11 @@
+{
+  "message_type": "stm.emvs.token.v1",
+  "emv_id": "AMB-1234",
+  "priority_class": "CRITICAL",
+  "eta_s": 35,
+  "token": "0xVALID_MOCK_TOKEN",
+  "target_approach": "N",
+  "route": ["DEL_DL_AIIMS_07", "DEL_DL_ITO_01", "DEL_DL_RING_22"],
+  "issued_at": "2026-06-20T10:59:30Z",
+  "expires_at": "2026-06-20T11:09:30Z"
+}

@@ -1,0 +1,9 @@
+{
+  "message_type": "stm.l5.fallback-plan.v1",
+  "intersection_id": "DEL_DL_ITO_01",
+  "generated_for_ts": "2026-06-20T11:00:00Z",
+  "plans": [
+    { "phase": "NS", "recommended_green_s": 45, "historical_demand": 60 },
+    { "phase": "EW", "recommended_green_s": 30, "historical_demand": 40 }
+  ]
+}

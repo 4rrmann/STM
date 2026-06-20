@@ -1,0 +1,10 @@
+{
+  "message_type": "stm.sec.audit.v1",
+  "ts": "2026-06-20T11:00:00Z",
+  "event_type": "PREEMPTION_GRANTED",
+  "outcome": "ALLOW",
+  "intersection_id": "DEL_DL_ITO_01",
+  "emv_id": "AMB-1234",
+  "token_id": "tok_01HX...",
+  "reason": "Signature valid, GPS track consistent, no converging EMV"
+}

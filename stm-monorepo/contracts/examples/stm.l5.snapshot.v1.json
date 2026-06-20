@@ -1,0 +1,21 @@
+{
+  "message_type": "stm.l5.snapshot.v1",
+  "intersection_id": "DEL_DL_ITO_01",
+  "code": "JN-04",
+  "name": "ITO Crossing",
+  "zone": "Central Delhi",
+  "active_phase": "NS",
+  "plan_type": "MAX_PRESSURE",
+  "green_duration_s": 45,
+  "phase_elapsed_s": 12,
+  "layer": "L3",
+  "emergency_active": false,
+  "emergency_bearing": "N",
+  "congestion_score": 0.78,
+  "lat": 28.6289,
+  "lng": 77.2410,
+  "approaches": [
+    { "approach_id": "N", "congestion_score": 0.78, "vehicle_count": 25, "queue_length_m": 60 },
+    { "approach_id": "S", "congestion_score": 0.55, "vehicle_count": 18, "queue_length_m": 40 }
+  ]
+}

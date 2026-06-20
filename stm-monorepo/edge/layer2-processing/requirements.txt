@@ -1,0 +1,7 @@
+# Layer 2 — Processing & Detection (YOLOv8 / OpenCV + 3 models as a service)
+ultralytics>=8.2      # YOLOv8
+opencv-python>=4.9
+fastapi>=0.111
+uvicorn>=0.30
+numpy>=1.26
+# shared contracts:  pip install -e ../../contracts/python

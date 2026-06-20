@@ -1,0 +1,17 @@
+{
+  "name": "stm-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Traffic Management System (STM / GatiShakti / ATMS Delhi) — polyglot monorepo.",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build",
+    "contracts:validate": "python contracts/test/validate_examples.py",
+    "l3": "pnpm --filter layer3-decision dev",
+    "l4": "pnpm --filter layer4-control dev"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  }
+}

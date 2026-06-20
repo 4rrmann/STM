@@ -1,0 +1,10 @@
+{
+  "message_type": "stm.l4.controller.v1",
+  "intersection_id": "DEL_DL_ITO_01",
+  "ts": "2026-06-20T11:00:01Z",
+  "controller_type": "SIMULATED",
+  "execution_mode": "NORMAL_MAX_PRESSURE",
+  "signal_state": { "NS": "GREEN", "EW": "RED" },
+  "command_ack": { "command_id": "cmd_01HX...", "applied": true, "rtt_ms": 12 },
+  "junction_health": { "edge_status": "OK", "broker_connected": true, "last_heartbeat_ts": "2026-06-20T10:59:55Z" }
+}

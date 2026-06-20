@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stm.l2.detection.v1",
+  "title": "Layer 2 \u2192 Detection & Density (per junction, ~1s cadence)",
+  "description": "What Layer 2 (Processing & Detection) emits for every junction. Consumed by Layer 3 (decision input) and Layer 5 (storage/dashboards).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_type", "intersection_id", "ts", "cv_confidence_score", "approaches"],
+  "properties": {
+    "message_type": { "const": "stm.l2.detection.v1" },
+    "intersection_id": { "type": "string", "description": "Shared junction id, e.g. DEL_DL_ITO_01" },
+    "ts": { "type": "string", "format": "date-time", "description": "ISO-8601 UTC" },
+    "cv_confidence_score": { "type": "number", "minimum": 0, "maximum": 1, "description": "Overall CV confidence; < 0.70 => Layer 3 falls back to historical timing" },
+    "degraded": { "type": "boolean", "description": "True when the feed is unreliable (smog/rain/night/occlusion/fault)" },
+    "edge_status": { "type": "string", "enum": ["OK", "DEGRADED", "OFFLINE"] },
+    "approaches": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["approach_id", "vehicle_count", "occupancy"],
+        "properties": {
+          "approach_id": { "type": "string", "enum": ["N", "S", "E", "W"], "description": "Canonical bearing (NOT NORTH/SOUTH)" },
+          "vehicle_count": { "type": "integer", "minimum": 0 },
+          "queue_length_m": { "type": "number", "minimum": 0 },
+          "occupancy": { "type": "number", "minimum": 0, "maximum": 1, "description": "Spatial density 0..1" },
+          "congestion_level": { "type": "string", "enum": ["CLEAR", "SMOOTH", "MODERATE", "HEAVY", "GRIDLOCK"] },
+          "class_counts": {
+            "type": "object",
+            "description": "Per-class counts for person-centric weighting in Layer 3",
+            "additionalProperties": { "type": "integer", "minimum": 0 }
+          },
+          "detection_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "waiting_time_s": { "type": "number", "minimum": 0 },
+          "arrival_rate_per_min": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "plate_events": {
+      "type": "array",
+      "description": "ANPR reads for Challan (bus-lane / public-lane intrusion / red-light)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["plate", "approach_id", "ts", "violation_type"],
+        "properties": {
+          "plate": { "type": "string" },
+          "approach_id": { "type": "string", "enum": ["N", "S", "E", "W"] },
+          "ts": { "type": "string", "format": "date-time" },
+          "violation_type": { "type": "string", "enum": ["BUS_LANE", "PUBLIC_LANE_INTRUSION", "RED_LIGHT", "OTHER"] },
+          "evidence_url": { "type": "string" }
+        }
+      }
+    }
+  }
+}

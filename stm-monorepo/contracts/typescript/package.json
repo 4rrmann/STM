@@ -1,0 +1,12 @@
+{
+  "name": "@stm/contracts",
+  "version": "1.0.0",
+  "description": "Canonical cross-layer wire types for the STM monorepo (single source of truth).",
+  "type": "module",
+  "main": "index.ts",
+  "types": "index.ts",
+  "exports": { ".": "./index.ts" },
+  "scripts": {
+    "validate": "node ../test/validate_examples.mjs"
+  }
+}

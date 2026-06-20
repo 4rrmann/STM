@@ -1,0 +1,7 @@
+# Layer 5 — Data, Logging & Analytics (backend)
+fastapi>=0.111
+uvicorn[standard]>=0.30
+psycopg[binary]>=3.1      # PostgreSQL/PostGIS
+redis>=5.0
+structlog>=24.1
+# shared contracts:  pip install -e ../../contracts/python

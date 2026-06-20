@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stm.l5.fallback-plan.v1",
+  "title": "Layer 5 \u2192 Layer 3 Historical fallback timing plan",
+  "description": "Returned by GET /fallback-plan. Layer 3 uses this when live perception (cv_confidence_score) is degraded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_type", "intersection_id", "plans"],
+  "properties": {
+    "message_type": { "const": "stm.l5.fallback-plan.v1" },
+    "intersection_id": { "type": "string" },
+    "generated_for_ts": { "type": "string", "format": "date-time" },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phase", "recommended_green_s"],
+        "properties": {
+          "phase": { "type": "string", "enum": ["NS", "EW"] },
+          "recommended_green_s": { "type": "integer", "minimum": 1 },
+          "historical_demand": { "type": "number" }
+        }
+      }
+    }
+  }
+}

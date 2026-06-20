@@ -1,0 +1,5 @@
+packages:
+  - "contracts/typescript"
+  - "edge/layer3-decision"
+  - "edge/layer4-control"
+  - "cloud/applications/*"

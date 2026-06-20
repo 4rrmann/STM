@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stm.emvs.token.v1",
+  "title": "Emergency Vehicle Token (issued by EMVS / Security spine)",
+  "description": "Signed, time-bound, route-scoped, revocable corridor token. Priority is carried INSIDE the token (never self-declared by the vehicle).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_type", "emv_id", "priority_class", "eta_s", "token", "target_approach", "issued_at", "expires_at"],
+  "properties": {
+    "message_type": { "const": "stm.emvs.token.v1" },
+    "emv_id": { "type": "string", "description": "e.g. AMB-1234" },
+    "priority_class": { "type": "string", "enum": ["CRITICAL", "HIGH", "NORMAL"] },
+    "eta_s": { "type": "integer", "minimum": 0, "description": "Seconds to the next junction on the route" },
+    "token": { "type": "string", "description": "Cryptographic signature payload (opaque to consumers)" },
+    "target_approach": { "type": "string", "enum": ["N", "S", "E", "W"], "description": "Approach the EMV needs green on at this junction" },
+    "route": { "type": "array", "items": { "type": "string" }, "description": "Ordered intersection_ids on the corridor" },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" }
+  }
+}

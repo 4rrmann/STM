@@ -1,0 +1,10 @@
+{
+  "message_type": "stm.l3.actuation.v1",
+  "intersection_id": "DEL_DL_ITO_01",
+  "command_id": "cmd_01HX...",
+  "phase": "NS",
+  "target_approach": "N",
+  "duration_s": 45,
+  "clearance": { "yellow_s": 5, "all_red_s": 2 },
+  "execution_mode": "NORMAL_MAX_PRESSURE"
+}

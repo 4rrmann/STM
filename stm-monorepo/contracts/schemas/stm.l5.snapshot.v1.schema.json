@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stm.l5.snapshot.v1",
+  "title": "Layer 5 \u2192 Junction snapshot (to all dashboards)",
+  "description": "The single shape every Layer 5 screen renders. Served over REST + WebSocket. Mirrors backend _build_snapshot().",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_type", "intersection_id", "active_phase", "plan_type", "congestion_score", "approaches"],
+  "properties": {
+    "message_type": { "const": "stm.l5.snapshot.v1" },
+    "intersection_id": { "type": "string" },
+    "code": { "type": "string" },
+    "name": { "type": "string" },
+    "zone": { "type": "string" },
+    "active_phase": { "type": "string", "enum": ["NS", "EW"] },
+    "plan_type": { "type": "string", "enum": ["MAX_PRESSURE", "STARVATION", "TOD_FALLBACK", "EMERGENCY", "SAFE_DEFAULT"] },
+    "green_duration_s": { "type": "number" },
+    "phase_elapsed_s": { "type": "number" },
+    "layer": { "type": "string", "enum": ["L0", "L1", "L2", "L3", "L4"] },
+    "emergency_active": { "type": "boolean" },
+    "emergency_bearing": { "type": "string", "enum": ["N", "S", "E", "W"] },
+    "congestion_score": { "type": "number", "minimum": 0, "maximum": 1, "description": "Max across approaches" },
+    "lat": { "type": "number" },
+    "lng": { "type": "number" },
+    "approaches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["approach_id", "congestion_score", "vehicle_count"],
+        "properties": {
+          "approach_id": { "type": "string", "enum": ["N", "S", "E", "W"] },
+          "congestion_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "vehicle_count": { "type": "integer", "minimum": 0 },
+          "queue_length_m": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stm.l3.actuation.v1",
+  "title": "Layer 3 \u2192 Layer 4 Actuation Command (internal edge contract)",
+  "description": "The validated plan Layer 3 hands to Layer 4 every cycle. Internal TS code MAY use camelCase, but anything serialized/logged uses this snake_case wire shape.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_type", "intersection_id", "command_id", "phase", "duration_s", "clearance", "execution_mode"],
+  "properties": {
+    "message_type": { "const": "stm.l3.actuation.v1" },
+    "intersection_id": { "type": "string" },
+    "command_id": { "type": "string" },
+    "phase": { "type": "string", "enum": ["NS", "EW"], "description": "Green pair to actuate" },
+    "target_approach": { "type": "string", "enum": ["N", "S", "E", "W"], "description": "Set during GREEN_CORRIDOR; maps to its containing phase" },
+    "duration_s": { "type": "integer", "minimum": 1, "description": "Green duration" },
+    "clearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["yellow_s", "all_red_s"],
+      "properties": {
+        "yellow_s": { "type": "integer", "default": 5 },
+        "all_red_s": { "type": "integer", "default": 2 }
+      }
+    },
+    "execution_mode": { "type": "string", "enum": ["NORMAL_MAX_PRESSURE", "GREEN_CORRIDOR", "SAFE_DEFAULT", "HISTORICAL_FALLBACK"] }
+  }
+}

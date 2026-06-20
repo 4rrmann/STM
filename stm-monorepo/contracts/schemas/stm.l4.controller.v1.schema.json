@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stm.l4.controller.v1",
+  "title": "Layer 4 \u2192 Controller status (after actuation)",
+  "description": "What Layer 4 reports back after talking to the signal controller. Consumed by Layer 5 (live status + health).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_type", "intersection_id", "ts", "controller_type", "signal_state", "command_ack", "execution_mode"],
+  "properties": {
+    "message_type": { "const": "stm.l4.controller.v1" },
+    "intersection_id": { "type": "string" },
+    "ts": { "type": "string", "format": "date-time" },
+    "controller_type": { "type": "string", "enum": ["NTCIP", "MODBUS", "GPIO", "REST", "VENDOR", "SIMULATED"] },
+    "execution_mode": { "type": "string", "enum": ["NORMAL_MAX_PRESSURE", "GREEN_CORRIDOR", "SAFE_DEFAULT", "HISTORICAL_FALLBACK"] },
+    "signal_state": {
+      "type": "object",
+      "description": "Actual light state per phase",
+      "additionalProperties": { "type": "string", "enum": ["GREEN", "YELLOW", "RED"] }
+    },
+    "command_ack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command_id", "applied"],
+      "properties": {
+        "command_id": { "type": "string" },
+        "applied": { "type": "boolean" },
+        "rtt_ms": { "type": "number", "minimum": 0 }
+      }
+    },
+    "junction_health": {
+      "type": "object",
+      "properties": {
+        "edge_status": { "type": "string", "enum": ["OK", "DEGRADED", "OFFLINE"] },
+        "broker_connected": { "type": "boolean" },
+        "last_heartbeat_ts": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

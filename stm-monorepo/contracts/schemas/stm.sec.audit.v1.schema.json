@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stm.sec.audit.v1",
+  "title": "Security spine \u2192 Audit event",
+  "description": "Token validation / preemption / conflict outcomes. Layer 5 only STORES these (append-only); the Security spine issues tokens.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_type", "ts", "event_type", "outcome"],
+  "properties": {
+    "message_type": { "const": "stm.sec.audit.v1" },
+    "ts": { "type": "string", "format": "date-time" },
+    "event_type": { "type": "string", "enum": ["TOKEN_VALIDATED", "TOKEN_REJECTED", "PREEMPTION_GRANTED", "PREEMPTION_DENIED", "CONFLICT_RESOLVED", "MANUAL_OVERRIDE"] },
+    "outcome": { "type": "string", "enum": ["ALLOW", "DENY"] },
+    "intersection_id": { "type": "string" },
+    "emv_id": { "type": "string" },
+    "token_id": { "type": "string" },
+    "reason": { "type": "string" },
+    "actor": { "type": "string", "description": "Operator/admin id for manual overrides" }
+  }
+}

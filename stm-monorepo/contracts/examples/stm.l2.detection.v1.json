@@ -1,0 +1,33 @@
+{
+  "message_type": "stm.l2.detection.v1",
+  "intersection_id": "DEL_DL_ITO_01",
+  "ts": "2026-06-20T11:00:00Z",
+  "cv_confidence_score": 0.85,
+  "degraded": false,
+  "edge_status": "OK",
+  "approaches": [
+    {
+      "approach_id": "N",
+      "vehicle_count": 25,
+      "queue_length_m": 60,
+      "occupancy": 0.78,
+      "congestion_level": "HEAVY",
+      "class_counts": { "car": 14, "bike": 6, "auto": 3, "bus": 1, "truck": 1 },
+      "detection_confidence": 0.88,
+      "waiting_time_s": 42,
+      "arrival_rate_per_min": 18
+    },
+    {
+      "approach_id": "S",
+      "vehicle_count": 18,
+      "queue_length_m": 40,
+      "occupancy": 0.55,
+      "congestion_level": "MODERATE",
+      "class_counts": { "car": 11, "bike": 4, "auto": 2, "bus": 1, "truck": 0 },
+      "detection_confidence": 0.9
+    }
+  ],
+  "plate_events": [
+    { "plate": "UP14AB1234", "approach_id": "N", "ts": "2026-06-20T11:00:01Z", "violation_type": "PUBLIC_LANE_INTRUSION", "evidence_url": "s3://stm-evidence/DEL_DL_ITO_01/abc.jpg" }
+  ]
+}

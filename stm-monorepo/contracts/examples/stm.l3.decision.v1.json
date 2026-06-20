@@ -1,0 +1,13 @@
+{
+  "message_type": "stm.l3.decision.v1",
+  "intersection_id": "DEL_DL_ITO_01",
+  "ts": "2026-06-20T11:00:00Z",
+  "active_phase": "NS",
+  "plan_type": "MAX_PRESSURE",
+  "green_duration_s": 45,
+  "green_remaining_s": 45,
+  "emergency_active": false,
+  "corridor_status": "NONE",
+  "optimization_metrics": { "pressure": 132.5, "served_pcu": 41, "starvation_guard": false },
+  "decision": { "chosen_phase": "NS", "reason": "Highest spatial pressure on N/S approaches", "inputs": { "cv_confidence_score": 0.85 } }
+}
